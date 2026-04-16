@@ -1,0 +1,22 @@
+# 规则校验报告
+
+- 执行时间：{{ report.run_id }}
+- 输入文件：{{ report.input_file }}
+- 字典文件：{{ report.dictionary_file }}
+- 总规则数：{{ report.summary.total_rules }}
+- 通过规则数：{{ report.summary.passed_rules }}
+- 失败规则数：{{ report.summary.failed_rules }}
+- 最终结论：**{{ report.summary.status }}**
+
+## 问题明细
+
+{% if report.issues %}
+| 规则编号 | 字段 | 严重级 | 实际值 | 期望值 | 问题说明 | 修复建议 |
+| --- | --- | --- | --- | --- | --- | --- |
+{% for issue in report.issues %}
+| {{ issue.rule_id }} | {{ issue.field }} | {{ issue.severity }} | {{ issue.actual_value }} | {{ issue.expected_value }} | {{ issue.message }} | {{ issue.suggestion }} |
+{% endfor %}
+{% else %}
+本次校验未发现问题。
+{% endif %}
+

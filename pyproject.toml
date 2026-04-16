@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rule-validation-cli"
+version = "0.1.0"
+description = "CLI for petrochemical PCF rule validation and report export."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+  "jinja2==3.1.6",
+  "typer==0.24.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.5",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,104 @@
+[
+  {
+    "rule_id": "R001",
+    "name": "系统边界必须为 cradle-to-gate",
+    "field": "methodology.system_boundary",
+    "type": "enum",
+    "allowed_values": ["cradle-to-gate"],
+    "severity": "error",
+    "message": "系统边界不符合石化产品 PCF 示例要求",
+    "suggestion": "统一使用 cradle-to-gate 作为演示边界"
+  },
+  {
+    "rule_id": "R002",
+    "name": "共享单元总排放必须处于合理范围",
+    "field": "shared_unit.total_shared_emission_tco2e",
+    "type": "numeric_range",
+    "min": 100,
+    "max": 50000,
+    "severity": "error",
+    "message": "共享单元总排放超出演示范围",
+    "suggestion": "检查共享装置排放汇总口径"
+  },
+  {
+    "rule_id": "R003",
+    "name": "石脑油声明单位必须规范",
+    "field": "products[0].declared_unit",
+    "type": "enum",
+    "allowed_values": ["t product"],
+    "severity": "error",
+    "message": "石脑油声明单位不符合演示数据模型",
+    "suggestion": "统一使用 t product"
+  },
+  {
+    "rule_id": "R004",
+    "name": "柴油 CAS 号必须提供",
+    "field": "products[1].cas_number",
+    "type": "required",
+    "severity": "error",
+    "message": "柴油 CAS 号缺失",
+    "suggestion": "补充产品唯一标识后再提交"
+  },
+  {
+    "rule_id": "R005",
+    "name": "石脑油总排放应等于各分项排放之和",
+    "field": "products[0].total_product_emission_tco2e",
+    "type": "sum_match",
+    "component_fields": [
+      "products[0].feedstock_emission_tco2e",
+      "products[0].utility_emission_tco2e",
+      "products[0].direct_emission_tco2e",
+      "products[0].logistics_emission_tco2e",
+      "products[0].shared_unit_allocated_tco2e"
+    ],
+    "tolerance": 0.05,
+    "severity": "error",
+    "message": "石脑油总排放与分项之和不一致",
+    "suggestion": "检查共享单元分配值与总排放汇总逻辑"
+  },
+  {
+    "rule_id": "R006",
+    "name": "柴油总排放应等于各分项排放之和",
+    "field": "products[1].total_product_emission_tco2e",
+    "type": "sum_match",
+    "component_fields": [
+      "products[1].feedstock_emission_tco2e",
+      "products[1].utility_emission_tco2e",
+      "products[1].direct_emission_tco2e",
+      "products[1].logistics_emission_tco2e",
+      "products[1].shared_unit_allocated_tco2e"
+    ],
+    "tolerance": 0.05,
+    "severity": "error",
+    "message": "柴油总排放与分项之和不一致",
+    "suggestion": "检查总排放字段或分项排放明细"
+  },
+  {
+    "rule_id": "R007",
+    "name": "减压蜡油产量必须大于零",
+    "field": "products[2].output_mass_t",
+    "type": "numeric_range",
+    "min": 1,
+    "max": 500000,
+    "severity": "error",
+    "message": "减压蜡油产量不在合理范围内",
+    "suggestion": "确认产量值或数据时间边界"
+  },
+  {
+    "rule_id": "R008",
+    "name": "减压蜡油总排放应等于各分项排放之和",
+    "field": "products[2].total_product_emission_tco2e",
+    "type": "sum_match",
+    "component_fields": [
+      "products[2].feedstock_emission_tco2e",
+      "products[2].utility_emission_tco2e",
+      "products[2].direct_emission_tco2e",
+      "products[2].logistics_emission_tco2e",
+      "products[2].shared_unit_allocated_tco2e"
+    ],
+    "tolerance": 0.05,
+    "severity": "warning",
+    "message": "减压蜡油总排放与分项之和不一致",
+    "suggestion": "检查产品总排放汇总逻辑"
+  }
+]
